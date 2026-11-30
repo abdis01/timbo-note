@@ -26,7 +26,17 @@ cd timbo-note
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
 You can also let GitHub build it: open the **Actions** tab, choose the latest
-**Build APK** run, and download the `app-debug` artifact.
+**Build APK** run, and download the `timbo-note-debug` artifact.
+
+## Install on a phone
+
+1. Open the [latest release](https://github.com/abdis01/timbo-note/releases/latest)
+   on your phone and download `timbo-note-1.0.0-debug.apk`.
+2. Open the file and allow installs from your browser when Android asks.
+3. Launch **Timbo Note**. Tap **Blank page** to write, or **Ask Timbo AI** to chat.
+
+The debug build uses the standard Android debug key, so it installs without any
+extra setup. It is meant for personal use and testing, not the Play Store.
 
 ## AI proxy
 
