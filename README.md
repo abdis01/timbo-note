@@ -9,6 +9,12 @@ day, set reminders, and talk to Timbo AI when you want a hand.
 - **Light and dark** — warm paper by day, deep green by night.
 - **Open source** — MIT licensed.
 
+## Download
+
+[**Download the latest APK**](https://github.com/abdis01/timbo-note/releases/latest)
+and open it on your phone. Android may ask you to allow installs from your
+browser the first time.
+
 ## Requirements
 
 - Android 8.0 (API 26) or newer
@@ -31,7 +37,7 @@ You can also let GitHub build it: open the **Actions** tab, choose the latest
 ## Install on a phone
 
 1. Open the [latest release](https://github.com/abdis01/timbo-note/releases/latest)
-   on your phone and download `timbo-note-1.0.0-debug.apk`.
+   on your phone and download `timbo-note-debug.apk`.
 2. Open the file and allow installs from your browser when Android asks.
 3. Launch **Timbo Note**. Tap **Blank page** to write, or **Ask Timbo AI** to chat.
 
