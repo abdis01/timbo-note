@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" width="600" height="660">
+  <defs>
+    
+    <filter id="badge-shadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="8" stdDeviation="8" flood-color="#143D1D" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  
+  <g id="timbo-character" fill="none" stroke="#257135" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+    
+    
+    <path d="M 135 280 C 122 135, 195 35, 300 35 C 405 35, 478 135, 465 280" fill="#FFFFFF" />
+
+    
+    <path d="M 136 285 C 65 270, 42 365, 92 418 C 118 445, 145 435, 162 412" fill="#FFFFFF" />
+    
+    <path d="M 132 325 C 95 322, 92 375, 125 385" stroke-width="14" />
+
+    
+    <path d="M 464 285 C 535 270, 558 365, 508 418 C 482 445, 455 435, 438 412" fill="#FFFFFF" />
+    
+    <path d="M 468 325 C 505 322, 508 375, 475 385" stroke-width="14" />
+
+    
+    <path d="M 148 395 C 120 495, 185 615, 300 615 C 415 615, 480 495, 452 395" fill="#FFFFFF" />
+
+    
+    <ellipse cx="222" cy="285" rx="76" ry="102" transform="rotate(-7 222 285)" fill="#FFFFFF" />
+    
+    
+    <ellipse cx="378" cy="285" rx="76" ry="102" transform="rotate(7 378 285)" fill="#FFFFFF" />
+
+    
+    <ellipse cx="235" cy="302" rx="28" ry="34" fill="#257135" stroke="none" />
+    <circle cx="245" cy="288" r="8" fill="#FFFFFF" stroke="none" />
+
+    
+    <ellipse cx="365" cy="302" rx="28" ry="34" fill="#257135" stroke="none" />
+    <circle cx="375" cy="288" r="8" fill="#FFFFFF" stroke="none" />
+
+    
+    <ellipse cx="300" cy="408" rx="46" ry="38" fill="#FFFFFF" />
+
+    
+    <path d="M 205 492 C 245 552, 355 552, 395 492" />
+    
+    <path d="M 192 502 C 202 490, 212 485, 222 484" stroke-width="15" />
+    <path d="M 408 502 C 398 490, 388 485, 378 484" stroke-width="15" />
+  </g>
+
+  
+  <g id="timbo-note-badge" transform="translate(465, 515) rotate(-10)" filter="url(#badge-shadow)">
+    
+    
+    <path d="M -68 -78 
+             L 52 -78 
+             C 66 -78, 76 -68, 76 -54 
+             L 76 34 
+             L 32 78 
+             L -52 78 
+             C -66 78, -76 68, -76 54 
+             L -76 -54 
+             C -76 -68, -66 -78, -52 -78 Z" fill="#FFFFFF" stroke="#257135" stroke-width="15" stroke-linejoin="round" />
+
+    
+    <path d="M -68 -52 
+             C -68 -64, -60 -70, -48 -70 
+             L 48 -70 
+             C 60 -70, 68 -64, 68 -52 
+             L 68 -36 
+             L -68 -36 Z" fill="#F5B82E" />
+    
+    
+    <line x1="-74" y1="-36" x2="74" y2="-36" stroke="#257135" stroke-width="12" />
+
+    
+    <path d="M 32 78 L 32 46 C 32 38, 38 34, 46 34 L 76 34 Z" fill="#D4EDDA" stroke="#257135" stroke-width="12" stroke-linejoin="round" />
+
+    
+    <line x1="-44" y1="-6" x2="40" y2="-6" stroke="#257135" stroke-width="12" stroke-linecap="round" />
+    <line x1="-44" y1="22" x2="18" y2="22" stroke="#257135" stroke-width="12" stroke-linecap="round" />
+    <line x1="-44" y1="50" x2="2" y2="50" stroke="#257135" stroke-width="12" stroke-linecap="round" />
+
+    
+    <g transform="translate(56, -42) rotate(38)">
+      
+      <rect x="-10" y="-36" width="20" height="58" rx="4" fill="#F5B82E" stroke="#257135" stroke-width="10" />
+      
+      <path d="M -10 -24 L 10 -24" stroke="#257135" stroke-width="9" />
+      
+      <polygon points="-10,22 10,22 0,42" fill="#FFFFFF" stroke="#257135" stroke-width="9" stroke-linejoin="round" />
+      
+      <polygon points="-3,35 3,35 0,42" fill="#257135" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Timbo Note</string>
+    <string name="widget_description">Show your pinned Timbo on your home screen</string>
+</resources>

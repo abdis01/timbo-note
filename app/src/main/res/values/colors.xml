@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="timbo_green">#2E7D4F</color>
+    <color name="timbo_green_soft">#DCEEE2</color>
+    <color name="timbo_paper">#F7F5F0</color>
+    <color name="timbo_ink">#1F2420</color>
+    <color name="timbo_dark">#111512</color>
+</resources>

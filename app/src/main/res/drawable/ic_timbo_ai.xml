@@ -1,0 +1,88 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="102dp"
+    android:viewportWidth="565"
+    android:viewportHeight="719">
+
+    <!-- Timbo AI: friendly line-art face -->
+    <path
+        android:pathData="M282,30 C420,30 470,170 468,330 C466,490 402,625 282,625 C162,625 98,490 96,330 C94,170 144,30 282,30 Z"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="26"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- ears -->
+    <path
+        android:pathData="M100,305 C38,292 12,372 58,414 C82,436 112,422 124,400"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="26"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M88,335 C60,334 56,382 84,392"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="20"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M465,305 C527,292 553,372 507,414 C483,436 453,422 441,400"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="26"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M477,335 C505,334 509,382 481,392"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="20"
+        android:strokeLineCap="round" />
+
+    <!-- eyes -->
+    <path
+        android:pathData="M118,300 a82,108 0 1,0 164,0 a82,108 0 1,0 -164,0"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="24"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M283,300 a82,108 0 1,0 164,0 a82,108 0 1,0 -164,0"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="24"
+        android:strokeLineJoin="round" />
+
+    <!-- pupils -->
+    <path
+        android:pathData="M180,322 a32,40 0 1,0 64,0 a32,40 0 1,0 -64,0"
+        android:fillColor="#3F9D5C" />
+    <path
+        android:pathData="M218,306 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M325,322 a32,40 0 1,0 64,0 a32,40 0 1,0 -64,0"
+        android:fillColor="#3F9D5C" />
+    <path
+        android:pathData="M363,306 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
+        android:fillColor="#FFFFFF" />
+
+    <!-- nose -->
+    <path
+        android:pathData="M235,432 a47,44 0 1,0 94,0 a47,44 0 1,0 -94,0"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="24"
+        android:strokeLineJoin="round" />
+
+    <!-- smile -->
+    <path
+        android:pathData="M185,512 C225,578 345,578 385,512"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="24"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M168,520 C180,504 194,498 208,498"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="20"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M402,520 C390,504 376,498 362,498"
+        android:strokeColor="#3F9D5C"
+        android:strokeWidth="20"
+        android:strokeLineCap="round" />
+</vector>

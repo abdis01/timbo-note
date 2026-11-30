@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple notebook glyph for Android's themed icon mode -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M30,22 L72,22 C76,22 79,25 79,29 L79,79 C79,83 76,86 72,86 L30,86 C26,86 23,83 23,79 L23,29 C23,25 26,22 30,22 Z M32,30 L32,78 L70,78 L70,30 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M38,40 L64,40 L64,45 L38,45 Z M38,52 L58,52 L58,57 L38,57 Z M38,64 L64,64 L64,69 L38,69 Z" />
+</vector>

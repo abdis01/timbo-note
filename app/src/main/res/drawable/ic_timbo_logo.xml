@@ -1,0 +1,171 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="132dp"
+    android:viewportWidth="600"
+    android:viewportHeight="660">
+
+    <!-- Timbo mascot: cream body, deep green ink -->
+    <path
+        android:pathData="M135,280 C122,135 195,35 300,35 C405,35 478,135 465,280"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#257135"
+        android:strokeWidth="19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M148,395 C120,495 185,615 300,615 C415,615 480,495 452,395"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#257135"
+        android:strokeWidth="19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M136,285 C65,270 42,365 92,418 C118,445 145,435 162,412"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#257135"
+        android:strokeWidth="19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M132,325 C95,322 92,375 125,385"
+        android:strokeColor="#257135"
+        android:strokeWidth="14"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M464,285 C535,270 558,365 508,418 C482,445 455,435 438,412"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#257135"
+        android:strokeWidth="19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M468,325 C505,322 508,375 475,385"
+        android:strokeColor="#257135"
+        android:strokeWidth="14"
+        android:strokeLineCap="round" />
+
+    <group
+        android:pivotX="222"
+        android:pivotY="285"
+        android:rotation="-7">
+        <path
+            android:pathData="M146,285 a76,102 0 1,0 152,0 a76,102 0 1,0 -152,0"
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#257135"
+            android:strokeWidth="19"
+            android:strokeLineJoin="round" />
+    </group>
+    <group
+        android:pivotX="378"
+        android:pivotY="285"
+        android:rotation="7">
+        <path
+            android:pathData="M302,285 a76,102 0 1,0 152,0 a76,102 0 1,0 -152,0"
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#257135"
+            android:strokeWidth="19"
+            android:strokeLineJoin="round" />
+    </group>
+
+    <path
+        android:pathData="M207,302 a28,34 0 1,0 56,0 a28,34 0 1,0 -56,0"
+        android:fillColor="#257135" />
+    <path
+        android:pathData="M237,288 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M337,302 a28,34 0 1,0 56,0 a28,34 0 1,0 -56,0"
+        android:fillColor="#257135" />
+    <path
+        android:pathData="M367,288 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
+        android:fillColor="#FFFFFF" />
+
+    <path
+        android:pathData="M254,408 a46,38 0 1,0 92,0 a46,38 0 1,0 -92,0"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#257135"
+        android:strokeWidth="19"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M205,492 C245,552 355,552 395,492"
+        android:strokeColor="#257135"
+        android:strokeWidth="19"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M192,502 C202,490 212,485 222,484"
+        android:strokeColor="#257135"
+        android:strokeWidth="15"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M408,502 C398,490 388,485 378,484"
+        android:strokeColor="#257135"
+        android:strokeWidth="15"
+        android:strokeLineCap="round" />
+
+    <!-- Small note badge -->
+    <group
+        android:translateX="465"
+        android:translateY="515"
+        android:rotation="-10">
+        <path
+            android:pathData="M-68,-78 L52,-78 C66,-78 76,-68 76,-54 L76,34 L32,78 L-52,78 C-66,78 -76,68 -76,54 L-76,-54 C-76,-68 -66,-78 -52,-78 Z"
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#257135"
+            android:strokeWidth="15"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M-68,-52 C-68,-64 -60,-70 -48,-70 L48,-70 C60,-70 68,-64 68,-52 L68,-36 L-68,-36 Z"
+            android:fillColor="#F5B82E" />
+        <path
+            android:pathData="M-74,-36 L74,-36"
+            android:strokeColor="#257135"
+            android:strokeWidth="12" />
+        <path
+            android:pathData="M32,78 L32,46 C32,38 38,34 46,34 L76,34 Z"
+            android:fillColor="#D4EDDA"
+            android:strokeColor="#257135"
+            android:strokeWidth="12"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M-44,-6 L40,-6"
+            android:strokeColor="#257135"
+            android:strokeWidth="12"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M-44,22 L18,22"
+            android:strokeColor="#257135"
+            android:strokeWidth="12"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M-44,50 L2,50"
+            android:strokeColor="#257135"
+            android:strokeWidth="12"
+            android:strokeLineCap="round" />
+
+        <group
+            android:translateX="56"
+            android:translateY="-42"
+            android:rotation="38">
+            <path
+                android:pathData="M-10,-36 L10,-36 L10,22 L-10,22 Z"
+                android:fillColor="#F5B82E"
+                android:strokeColor="#257135"
+                android:strokeWidth="10"
+                android:strokeLineJoin="round" />
+            <path
+                android:pathData="M-10,-24 L10,-24"
+                android:strokeColor="#257135"
+                android:strokeWidth="9" />
+            <path
+                android:pathData="M-10,22 L10,22 L0,42 Z"
+                android:fillColor="#FFFFFF"
+                android:strokeColor="#257135"
+                android:strokeWidth="9"
+                android:strokeLineJoin="round" />
+            <path
+                android:pathData="M-3,35 L3,35 L0,42 Z"
+                android:fillColor="#257135" />
+        </group>
+    </group>
+</vector>
