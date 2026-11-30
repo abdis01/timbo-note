@@ -5,7 +5,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import com.timbo.note.domain.util.ThemeMode
 
@@ -66,7 +65,9 @@ fun MyApplicationTheme(
         ThemeMode.DARK -> true
     }
 
-    SideEffect { TimboPalette.isDark = darkTheme }
+    // Assign before the content composes so the first frame already uses the
+    // right palette (a SideEffect would leave one frame in the old colours).
+    TimboPalette.isDark = darkTheme
 
     MaterialTheme(
         colorScheme = if (darkTheme) TimboDarkColorScheme else TimboLightColorScheme,
