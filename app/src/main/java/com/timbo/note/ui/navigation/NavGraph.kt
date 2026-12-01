@@ -63,6 +63,7 @@ fun AppNavGraph(
                     appController.profileRepository,
                     appController.folderRepository,
                     appController.timboRepository,
+                    appController.contentBlockRepository,
                     appController.aiChatRepository
                 )
             )
@@ -93,7 +94,9 @@ fun AppNavGraph(
                 factory = FolderViewModel.Factory(
                     folderId,
                     appController.folderRepository,
-                    appController.timboRepository
+                    appController.timboRepository,
+                    appController.contentBlockRepository,
+                    appController.alarmScheduler
                 )
             )
             FolderScreen(
