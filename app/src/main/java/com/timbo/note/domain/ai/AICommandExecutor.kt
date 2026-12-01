@@ -63,6 +63,11 @@ class AICommandExecutor(
                                 val typeStr = blockObj.get("type")?.asString ?: "text"
                                 val type = when(typeStr.lowercase()) {
                                     "checklist" -> BlockType.CHECKLIST
+                                    "heading" -> BlockType.HEADING
+                                    "callout" -> BlockType.CALLOUT
+                                    "quote" -> BlockType.QUOTE
+                                    "code" -> BlockType.CODE
+                                    "divider" -> BlockType.DIVIDER
                                     else -> BlockType.TEXT
                                 }
                                 val block = ContentBlock(

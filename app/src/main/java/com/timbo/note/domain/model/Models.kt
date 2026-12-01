@@ -1,6 +1,20 @@
 package com.timbo.note.domain.model
 
-enum class BlockType { TEXT, IMAGE, CHECKLIST, VOICE, CAMERA, RADIO_BUTTON, REMINDER }
+enum class BlockType {
+    TEXT,
+    HEADING,
+    CHECKLIST,
+    CALLOUT,
+    QUOTE,
+    CODE,
+    DIVIDER,
+    IMAGE,
+    CAMERA,
+    VOICE,
+    REMINDER,
+    RADIO_BUTTON
+}
+
 enum class AlarmRepeat { NONE, DAILY, WEEKLY }
 enum class MessageRole { USER, ASSISTANT }
 enum class AIProvider(val displayName: String) {

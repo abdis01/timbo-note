@@ -21,7 +21,7 @@ class TimboRepositoryImpl(
 
     private suspend fun loadBlocksForTimbo(timboId: String): List<ContentBlock> {
         return contentBlockDao.getBlocksForTimbo(timboId).first().map { entity ->
-            val items = if (entity.type == BlockType.CHECKLIST.name) {
+            val items = if (entity.type == BlockType.CHECKLIST.name || entity.type == BlockType.RADIO_BUTTON.name) {
                 checklistItemDao.getItemsForBlock(entity.id).first().map { it.toDomain() }
             } else null
             entity.toDomain(items)

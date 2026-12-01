@@ -70,6 +70,10 @@ class ContentBlockRepositoryImpl(
         checklistItemDao.updateItem(item.toEntity())
     }
 
+    override suspend fun deleteChecklistItem(itemId: String) {
+        checklistItemDao.deleteItem(itemId)
+    }
+
     override suspend fun toggleChecklistItem(itemId: String, isChecked: Boolean) {
         checklistItemDao.toggleItem(itemId, isChecked)
     }

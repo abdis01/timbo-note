@@ -2,34 +2,42 @@ package com.timbo.note.ui.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.timbo.note.R
+import com.timbo.note.domain.model.BlockType
 import com.timbo.note.domain.model.Folder
-import com.timbo.note.domain.model.Timbo
+import com.timbo.note.ui.components.TimboNoteCard
 import com.timbo.note.ui.home.components.ChatBar
-import com.timbo.note.ui.home.components.TimboCard
 import com.timbo.note.ui.theme.*
 import java.util.Calendar
+
+private enum class HomeFilter(val label: String) {
+    ALL("All"),
+    PINNED("Pinned"),
+    REMINDERS("Reminders"),
+    CHECKLISTS("Checklists")
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,7 +47,8 @@ fun HomeScreen(
     onNavigateToSearch: () -> Unit,
     onNavigateToProfile: () -> Unit,
     onNavigateToTimbo: (String) -> Unit,
-    onNavigateToGlobalChat: () -> Unit
+    onNavigateToGlobalChat: () -> Unit,
+    onNavigateToVoiceChat: (() -> Unit)? = null
 ) {
     val folders by viewModel.folders.collectAsState()
     val allTimbos by viewModel.allTimbos.collectAsState()
@@ -47,6 +56,7 @@ fun HomeScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val lastMessagePreview by viewModel.lastMessagePreview.collectAsState()
 
+    var selectedFilter by remember { mutableStateOf(HomeFilter.ALL) }
     var showCreateSheet by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var timboToDelete by remember { mutableStateOf<String?>(null) }
@@ -56,9 +66,26 @@ fun HomeScreen(
         showDeleteDialog = true
     }
 
+    val filteredTimbos = remember(allTimbos, selectedFilter) {
+        when (selectedFilter) {
+            HomeFilter.ALL -> allTimbos
+            HomeFilter.PINNED -> allTimbos.filter { it.isPinned }
+            HomeFilter.REMINDERS -> allTimbos.filter {
+                it.alarm != null || it.blocks.any { b -> b.type == BlockType.REMINDER }
+            }
+            HomeFilter.CHECKLISTS -> allTimbos.filter {
+                it.blocks.any { b -> b.type == BlockType.CHECKLIST || b.type == BlockType.RADIO_BUTTON }
+            }
+        }
+    }
+
     Scaffold(
         bottomBar = {
-            ChatBar(onChatClicked = onNavigateToGlobalChat, lastMessagePreview = lastMessagePreview)
+            ChatBar(
+                onChatClicked = onNavigateToGlobalChat,
+                lastMessagePreview = lastMessagePreview,
+                onMicClicked = onNavigateToVoiceChat
+            )
         },
         containerColor = PaperBackground
     ) { innerPadding ->
@@ -67,56 +94,69 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
+            // Top bar with 48dp accessible controls
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .height(64.dp)
-                    .padding(horizontal = 20.dp),
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
-                        .size(36.dp)
+                        .size(44.dp)
                         .clip(CircleShape)
                         .background(InkAccentSoft)
+                        .border(1.dp, InkAccent.copy(alpha = 0.25f), CircleShape)
                         .clickable { onNavigateToProfile() },
                     contentAlignment = Alignment.Center
                 ) {
                     val initial = currentUser?.name?.take(1)?.uppercase() ?: "Y"
                     Text(
                         text = initial,
-                        style = TimboTitle.copy(color = InkAccent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        style = TimboTitle.copy(color = InkAccent, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                     )
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(10.dp))
 
-                Box(
+                Row(
                     modifier = Modifier
                         .weight(1f)
-                        .height(40.dp)
+                        .height(44.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(PaperSurfaceMuted)
+                        .background(PaperSurface)
+                        .border(1.dp, PaperBorder, RoundedCornerShape(12.dp))
                         .clickable { onNavigateToSearch() }
-                        .padding(horizontal = 14.dp),
-                    contentAlignment = Alignment.CenterStart
+                        .padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Search pages...", style = TimboBody.copy(color = InkMuted, fontSize = 14.sp))
+                    Icon(
+                        imageVector = Icons.Rounded.Search,
+                        contentDescription = null,
+                        tint = InkMuted,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        "Search pages, checklists, days...",
+                        style = TimboBody.copy(color = InkMuted, fontSize = 14.sp),
+                        maxLines = 1
+                    )
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(10.dp))
 
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(44.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(InkAccent)
                         .clickable { showCreateSheet = true },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = Icons.Rounded.Add,
                         contentDescription = "New page",
                         tint = PaperSurface,
                         modifier = Modifier.size(22.dp)
@@ -131,8 +171,8 @@ fun HomeScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     item(key = "greeting") {
                         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
@@ -144,58 +184,176 @@ fun HomeScreen(
                         val nameStr = currentUser?.name?.split(" ")?.firstOrNull() ?: ""
                         val title = if (nameStr.isNotBlank() && nameStr != "You") "$greetingText, $nameStr" else greetingText
 
-                        Column(modifier = Modifier.padding(top = 16.dp, bottom = 20.dp)) {
+                        Column(modifier = Modifier.padding(top = 8.dp, bottom = 6.dp)) {
                             Text(
                                 text = title,
-                                style = TimboHeading.copy(fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+                                style = TimboHeading.copy(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.SemiBold)
                             )
                             Spacer(Modifier.height(4.dp))
+                            val subtitle = if (allTimbos.isEmpty()) {
+                                "Your quiet local-first notebook."
+                            } else {
+                                val pinnedCount = allTimbos.count { it.isPinned }
+                                val reminderCount = allTimbos.count { it.alarm != null }
+                                buildString {
+                                    append("${allTimbos.size} page${if (allTimbos.size != 1) "s" else ""}")
+                                    if (pinnedCount > 0) append(" · $pinnedCount pinned")
+                                    if (reminderCount > 0) append(" · $reminderCount reminder${if (reminderCount != 1) "s" else ""}")
+                                }
+                            }
                             Text(
-                                text = "A quiet place for your thoughts.",
+                                text = subtitle,
                                 style = TimboBody.copy(color = InkMuted, fontSize = 14.sp)
                             )
                         }
                     }
 
+                    if (allTimbos.isNotEmpty()) {
+                        item(key = "filters") {
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.padding(vertical = 4.dp)
+                            ) {
+                                items(HomeFilter.entries) { filter ->
+                                    val selected = selectedFilter == filter
+                                    val shape = RoundedCornerShape(10.dp)
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(shape)
+                                            .background(if (selected) InkAccent else PaperSurface)
+                                            .border(
+                                                width = 1.dp,
+                                                color = if (selected) InkAccent else PaperBorder,
+                                                shape = shape
+                                            )
+                                            .clickable { selectedFilter = filter }
+                                            .padding(horizontal = 13.dp, vertical = 7.dp)
+                                    ) {
+                                        Text(
+                                            text = filter.label,
+                                            style = TimboBody.copy(
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.Medium,
+                                                color = if (selected) PaperSurface else InkPrimary
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     if (allTimbos.isEmpty()) {
                         item(key = "empty") {
-                            EmptyHome(onCreate = { showCreateSheet = true })
-                        }
-                    } else {
-                        val recent = allTimbos.sortedByDescending { it.updatedAt }.take(6)
-                        item(key = "recent-label") {
-                            SectionHeader("Recent")
-                        }
-                        items(recent, key = { "recent-${it.id}" }) { timbo ->
-                            TimboCard(
-                                timbo = timbo,
-                                onClick = { onNavigateToTimbo(timbo.id) },
-                                onDelete = { requestDelete(timbo.id) }
+                            EmptyHome(
+                                onCreateBlank = {
+                                    viewModel.getOrCreateTimboForShake { newId -> onNavigateToTimbo(newId) }
+                                },
+                                onCreateTemplate = { tpl ->
+                                    viewModel.createTemplatedTimbo(tpl) { newId -> onNavigateToTimbo(newId) }
+                                }
                             )
                         }
-
-                        val visibleFolders = folders.filter { folder ->
-                            allTimbos.any { it.folderId == folder.id }
-                        }
-                        if (visibleFolders.isNotEmpty()) {
-                            item(key = "spacer-folders") { Spacer(Modifier.height(16.dp)) }
-                        }
-
-                        visibleFolders.forEach { folder ->
-                            val folderTimbos = allTimbos
-                                .filter { it.folderId == folder.id }
-                                .sortedByDescending { it.updatedAt }
-
-                            item(key = "folder-${folder.id}") {
-                                FolderHeader(
-                                    folder = folder,
-                                    onClick = { onNavigateToFolder(folder.id) }
+                    } else if (filteredTimbos.isEmpty()) {
+                        item(key = "empty-filter") {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 40.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text(
+                                    text = "No matching pages",
+                                    style = TimboTitle.copy(fontSize = 18.sp)
                                 )
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    text = "Try switching back to All or create a new page.",
+                                    style = TimboCaption
+                                )
+                                Spacer(Modifier.height(14.dp))
+                                TextButton(onClick = { selectedFilter = HomeFilter.ALL }) {
+                                    Text("Show all pages", color = InkAccent)
+                                }
                             }
-                            items(folderTimbos, key = { "folder-${folder.id}-${it.id}" }) { timbo ->
-                                TimboCard(
+                        }
+                    } else {
+                        if (selectedFilter == HomeFilter.ALL) {
+                            val pinned = filteredTimbos.filter { it.isPinned }.sortedByDescending { it.updatedAt }
+                            if (pinned.isNotEmpty()) {
+                                item(key = "pinned-label") {
+                                    SectionHeader("Pinned")
+                                }
+                                items(pinned, key = { "pinned-${it.id}" }) { timbo ->
+                                    TimboNoteCard(
+                                        timbo = timbo,
+                                        onClick = { onNavigateToTimbo(timbo.id) },
+                                        onTogglePin = { viewModel.togglePin(timbo) },
+                                        onDuplicate = {
+                                            viewModel.duplicateTimbo(timbo) { newId -> onNavigateToTimbo(newId) }
+                                        },
+                                        onDelete = { requestDelete(timbo.id) },
+                                        compact = true
+                                    )
+                                }
+                            }
+
+                            val recent = filteredTimbos.sortedByDescending { it.updatedAt }.take(5)
+                            item(key = "recent-label") {
+                                SectionHeader("Recent")
+                            }
+                            items(recent, key = { "recent-${it.id}" }) { timbo ->
+                                TimboNoteCard(
                                     timbo = timbo,
                                     onClick = { onNavigateToTimbo(timbo.id) },
+                                    onTogglePin = { viewModel.togglePin(timbo) },
+                                    onDuplicate = {
+                                        viewModel.duplicateTimbo(timbo) { newId -> onNavigateToTimbo(newId) }
+                                    },
+                                    onDelete = { requestDelete(timbo.id) }
+                                )
+                            }
+
+                            val visibleFolders = folders.filter { folder ->
+                                filteredTimbos.any { it.folderId == folder.id }
+                            }
+                            visibleFolders.forEach { folder ->
+                                val folderTimbos = filteredTimbos
+                                    .filter { it.folderId == folder.id }
+                                    .sortedByDescending { it.updatedAt }
+
+                                item(key = "folder-${folder.id}") {
+                                    FolderHeader(
+                                        folder = folder,
+                                        pageCount = folderTimbos.size,
+                                        onClick = { onNavigateToFolder(folder.id) }
+                                    )
+                                }
+                                items(folderTimbos, key = { "folder-${folder.id}-${it.id}" }) { timbo ->
+                                    TimboNoteCard(
+                                        timbo = timbo,
+                                        onClick = { onNavigateToTimbo(timbo.id) },
+                                        onTogglePin = { viewModel.togglePin(timbo) },
+                                        onDuplicate = {
+                                            viewModel.duplicateTimbo(timbo) { newId -> onNavigateToTimbo(newId) }
+                                        },
+                                        onDelete = { requestDelete(timbo.id) },
+                                        compact = true
+                                    )
+                                }
+                            }
+                        } else {
+                            item(key = "filtered-header") {
+                                SectionHeader("${selectedFilter.label} (${filteredTimbos.size})")
+                            }
+                            items(filteredTimbos.sortedByDescending { it.updatedAt }, key = { "flt-${it.id}" }) { timbo ->
+                                TimboNoteCard(
+                                    timbo = timbo,
+                                    onClick = { onNavigateToTimbo(timbo.id) },
+                                    onTogglePin = { viewModel.togglePin(timbo) },
+                                    onDuplicate = {
+                                        viewModel.duplicateTimbo(timbo) { newId -> onNavigateToTimbo(newId) }
+                                    },
                                     onDelete = { requestDelete(timbo.id) }
                                 )
                             }
@@ -212,27 +370,57 @@ fun HomeScreen(
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = PaperSurface
         ) {
-            Column(modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 32.dp)
+            ) {
                 Text(
-                    "New",
-                    style = TimboTitle.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+                    "New page",
+                    style = TimboTitle.copy(fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 CreateOption(
-                    icon = Icons.Default.Description,
+                    icon = Icons.Rounded.Description,
                     title = "Blank page",
-                    description = "Start with an empty note",
+                    description = "Start writing freely with '/' block commands",
                     onClick = {
                         showCreateSheet = false
-                        viewModel.getOrCreateTimboForShake { newId ->
-                            onNavigateToTimbo(newId)
-                        }
+                        viewModel.getOrCreateTimboForShake { newId -> onNavigateToTimbo(newId) }
                     }
                 )
                 CreateOption(
-                    icon = Icons.Default.AutoAwesome,
+                    icon = Icons.Rounded.MenuBook,
+                    title = "Daily reflection",
+                    description = "Prompt quote, notes section, and priorities",
+                    onClick = {
+                        showCreateSheet = false
+                        viewModel.createTemplatedTimbo("journal") { newId -> onNavigateToTimbo(newId) }
+                    }
+                )
+                CreateOption(
+                    icon = Icons.Rounded.Groups,
+                    title = "Meeting notes",
+                    description = "Attendees callout, agenda, and action items",
+                    onClick = {
+                        showCreateSheet = false
+                        viewModel.createTemplatedTimbo("meeting") { newId -> onNavigateToTimbo(newId) }
+                    }
+                )
+                CreateOption(
+                    icon = Icons.Rounded.CheckBox,
+                    title = "Task sprint",
+                    description = "Focused checklist with progress tracking",
+                    onClick = {
+                        showCreateSheet = false
+                        viewModel.createTemplatedTimbo("tasks") { newId -> onNavigateToTimbo(newId) }
+                    }
+                )
+                HorizontalDivider(color = PaperBorder, modifier = Modifier.padding(vertical = 8.dp))
+                CreateOption(
+                    icon = Icons.Rounded.AutoAwesome,
                     title = "Ask Timbo AI",
-                    description = "Create a page by describing it",
+                    description = "Describe what you need and let Timbo build it",
                     onClick = {
                         showCreateSheet = false
                         onNavigateToGlobalChat()
@@ -281,80 +469,109 @@ private fun SectionHeader(text: String) {
     Text(
         text = text,
         style = TimboCaption.copy(
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 1.sp,
             color = InkMuted
         ),
-        modifier = Modifier.padding(top = 8.dp, bottom = 6.dp)
+        modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)
     )
 }
 
 @Composable
-private fun FolderHeader(folder: Folder, onClick: () -> Unit) {
+private fun FolderHeader(folder: Folder, pageCount: Int, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(top = 12.dp, bottom = 2.dp)
             .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
-            .padding(top = 12.dp, bottom = 6.dp),
+            .padding(vertical = 6.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        Icon(
+            imageVector = Icons.Rounded.CalendarToday,
+            contentDescription = null,
+            tint = InkAccent,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(Modifier.width(8.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = folder.dayLabel,
-                style = TimboBody.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                style = TimboBody.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             )
-            Text(folder.date, style = TimboCaption.copy(fontSize = 11.sp, color = InkMuted))
+            Text(
+                text = "${folder.date} · $pageCount page${if (pageCount != 1) "s" else ""}",
+                style = TimboMono.copy(fontSize = 11.sp, color = InkMuted)
+            )
         }
         Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
+            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = "Open day folder",
             tint = InkMuted,
-            modifier = Modifier.size(18.dp)
+            modifier = Modifier.size(20.dp)
         )
     }
 }
 
 @Composable
-private fun EmptyHome(onCreate: () -> Unit) {
+private fun EmptyHome(
+    onCreateBlank: () -> Unit,
+    onCreateTemplate: (String) -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 48.dp),
+            .padding(horizontal = 16.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_timbo_logo),
             contentDescription = null,
-            modifier = Modifier.size(112.dp)
+            modifier = Modifier.size(104.dp)
         )
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(18.dp))
         Text(
-            "A blank page is a good start",
+            "A quiet desk waiting for ideas",
             style = TimboTitle.copy(fontWeight = FontWeight.SemiBold),
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            "Write a note, make a list, or ask Timbo AI to help.",
+            "Start with a blank sheet, pick a template, or ask Timbo AI below.",
             style = TimboBody.copy(color = InkMuted, fontSize = 14.sp),
             textAlign = TextAlign.Center
         )
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(22.dp))
         Button(
-            onClick = onCreate,
+            onClick = onCreateBlank,
             shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = InkAccent, contentColor = PaperSurface)
+            colors = ButtonDefaults.buttonColors(containerColor = InkAccent, contentColor = PaperSurface),
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp)
         ) {
-            Text("New page", style = TimboBody.copy(fontWeight = FontWeight.Medium, color = PaperSurface))
+            Text("Start a blank page", style = TimboBody.copy(fontWeight = FontWeight.Medium, color = PaperSurface))
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(
+                onClick = { onCreateTemplate("journal") },
+                shape = RoundedCornerShape(10.dp)
+            ) {
+                Text("Daily journal", style = TimboCaption.copy(color = InkPrimary, fontWeight = FontWeight.Medium))
+            }
+            OutlinedButton(
+                onClick = { onCreateTemplate("tasks") },
+                shape = RoundedCornerShape(10.dp)
+            ) {
+                Text("Task sprint", style = TimboCaption.copy(color = InkPrimary, fontWeight = FontWeight.Medium))
+            }
         }
     }
 }
 
 @Composable
 private fun CreateOption(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     title: String,
     description: String,
     onClick: () -> Unit
@@ -364,12 +581,12 @@ private fun CreateOption(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .padding(vertical = 12.dp),
+            .padding(vertical = 10.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
-                .size(38.dp)
+                .size(40.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(InkAccentSoft),
             contentAlignment = Alignment.Center

@@ -22,7 +22,7 @@ class SettingsRepository(private val context: Context) {
 
     val notificationsEnabled: Flow<Boolean> = context.dataStore.data.map { it[NOTIFICATIONS_ENABLED] ?: true }
 
-    val defaultFont: Flow<String> = context.dataStore.data.map { it[DEFAULT_FONT] ?: "Inter" }
+    val defaultFont: Flow<String> = context.dataStore.data.map { it[DEFAULT_FONT] ?: "Editorial" }
 
     val themeMode: Flow<ThemeMode> = context.dataStore.data.map { preferences ->
         when (preferences[THEME_MODE]) {

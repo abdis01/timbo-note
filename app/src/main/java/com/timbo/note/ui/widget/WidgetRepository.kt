@@ -47,26 +47,31 @@ object WidgetRepository {
         }
 
         var blockPreview: String? = null
-        val firstBlock = timbo?.blocks?.firstOrNull()
+        val firstBlock = timbo?.blocks?.firstOrNull { it.type != BlockType.DIVIDER }
         if (firstBlock != null) {
             blockPreview = when (firstBlock.type) {
                 BlockType.TEXT -> firstBlock.content
-                BlockType.CHECKLIST -> {
+                BlockType.HEADING -> firstBlock.content.substringAfter("|", firstBlock.content)
+                BlockType.QUOTE -> "\"${firstBlock.content}\""
+                BlockType.CALLOUT -> firstBlock.content.let { raw ->
+                    try {
+                        org.json.JSONObject(raw).optString("text", raw)
+                    } catch (_: Exception) {
+                        raw
+                    }
+                }
+                BlockType.CODE -> firstBlock.content.substringAfter("|", firstBlock.content)
+                BlockType.DIVIDER -> "—"
+                BlockType.CHECKLIST, BlockType.RADIO_BUTTON -> {
                     val items = firstBlock.checklistItems
                     val done = items?.count { it.isChecked } ?: 0
                     val total = items?.size ?: 0
-                    "[Checklist: $done/$total done]"
+                    "Checklist: $done/$total done"
                 }
-                BlockType.RADIO_BUTTON -> {
-                    val items = firstBlock.checklistItems
-                    val done = items?.count { it.isChecked } ?: 0
-                    val total = items?.size ?: 0
-                    "[Checklist: $done/$total done]"
-                }
-                BlockType.REMINDER -> "[Reminder]"
-                BlockType.IMAGE -> "[Image]"
-                BlockType.VOICE -> "[Voice Note]"
-                BlockType.CAMERA -> "[Photo]"
+                BlockType.REMINDER -> "Reminder"
+                BlockType.IMAGE -> "Image"
+                BlockType.VOICE -> "Voice note"
+                BlockType.CAMERA -> "Photo"
             }
         }
         return Pair(timbo, blockPreview)

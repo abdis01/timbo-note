@@ -7,12 +7,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +20,15 @@ import androidx.compose.ui.unit.sp
 import com.timbo.note.domain.model.BlockType
 import com.timbo.note.ui.theme.*
 
-data class BlockOption(val type: BlockType, val icon: ImageVector, val label: String, val desc: String)
+data class BlockOption(
+    val type: BlockType,
+    val icon: ImageVector,
+    val label: String,
+    val desc: String,
+    val slashHint: String
+)
+
+private data class BlockGroup(val title: String, val items: List<BlockOption>)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,14 +37,34 @@ fun AddBlockBottomSheet(
     onBlockSelected: (BlockType) -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    
-    val options = listOf(
-        BlockOption(BlockType.TEXT, Icons.Default.Create, "Text", "Just start writing with plain text."),
-        BlockOption(BlockType.CHECKLIST, Icons.Default.Checklist, "Checklist", "Track tasks with a to-do list."),
-        BlockOption(BlockType.IMAGE, Icons.Default.Image, "Image", "Upload an image from your gallery."),
-        BlockOption(BlockType.CAMERA, Icons.Default.CameraAlt, "Camera", "Capture a photo directly."),
-        BlockOption(BlockType.VOICE, Icons.Default.Mic, "Voice Note", "Record a quick voice memo."),
-        BlockOption(BlockType.REMINDER, Icons.Default.Alarm, "Reminder", "Set a date and time reminder.")
+
+    val groups = listOf(
+        BlockGroup(
+            title = "Writing & Structure",
+            items = listOf(
+                BlockOption(BlockType.TEXT, Icons.Rounded.Notes, "Text", "Plain paragraph with '/' commands.", "/text"),
+                BlockOption(BlockType.HEADING, Icons.Rounded.Title, "Heading", "Large section title (H1, H2, H3).", "/h1"),
+                BlockOption(BlockType.CALLOUT, Icons.Rounded.Lightbulb, "Callout", "Highlighted note, tip, or warning.", "/callout"),
+                BlockOption(BlockType.QUOTE, Icons.Rounded.FormatQuote, "Quote", "Editorial pull-quote block.", "/quote"),
+                BlockOption(BlockType.DIVIDER, Icons.Rounded.HorizontalRule, "Divider", "Clean visual section break.", "---")
+            )
+        ),
+        BlockGroup(
+            title = "Tasks & Code",
+            items = listOf(
+                BlockOption(BlockType.CHECKLIST, Icons.Rounded.CheckBox, "Checklist", "Track tasks with progress bar.", "/todo"),
+                BlockOption(BlockType.CODE, Icons.Rounded.Code, "Code Snippet", "Monospace block with one-tap copy.", "/code")
+            )
+        ),
+        BlockGroup(
+            title = "Media & Time",
+            items = listOf(
+                BlockOption(BlockType.IMAGE, Icons.Rounded.Image, "Image", "Pick an image from your gallery.", "/image"),
+                BlockOption(BlockType.CAMERA, Icons.Rounded.PhotoCamera, "Camera", "Capture a photo directly.", "/camera"),
+                BlockOption(BlockType.VOICE, Icons.Rounded.Mic, "Voice Note", "Record a quick audio memo.", "/voice"),
+                BlockOption(BlockType.REMINDER, Icons.Rounded.Alarm, "Reminder", "Schedule an inline date & time alert.", "/reminder")
+            )
+        )
     )
 
     ModalBottomSheet(
@@ -51,39 +75,84 @@ fun AddBlockBottomSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp)
-                .padding(bottom = 32.dp)
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 28.dp)
         ) {
             Text(
-                text = "Add Block",
-                style = TimboTitle.copy(fontSize = 18.sp, color = InkPrimary, fontWeight = FontWeight.SemiBold)
+                text = "Insert block",
+                style = TimboTitle.copy(fontSize = 21.sp, color = InkPrimary, fontWeight = FontWeight.SemiBold)
             )
-            
-            Spacer(modifier = Modifier.height(16.dp))
-            
-            LazyColumn(modifier = Modifier.fillMaxWidth()) {
-                items(options) { option ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable { onBlockSelected(option.type) }
-                            .padding(vertical = 12.dp, horizontal = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "Choose a block or type its shortcut in any text block.",
+                style = TimboCaption.copy(color = InkMuted)
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 460.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                groups.forEach { group ->
+                    item(key = "header-${group.title}") {
+                        Text(
+                            text = group.title,
+                            style = TimboCaption.copy(
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = InkAccent
+                            ),
+                            modifier = Modifier.padding(top = 10.dp, bottom = 4.dp, start = 4.dp)
+                        )
+                    }
+                    items(group.items, key = { it.type.name }) { option ->
+                        Row(
                             modifier = Modifier
-                                .size(40.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(PaperBackground),
-                            contentAlignment = Alignment.Center
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { onBlockSelected(option.type) }
+                                .padding(horizontal = 8.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(imageVector = option.icon, contentDescription = null, tint = InkPrimary)
-                        }
-                        Spacer(modifier = Modifier.width(16.dp))
-                        Column {
-                            Text(text = option.label, style = TimboBody.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium))
-                            Text(text = option.desc, style = TimboCaption.copy(fontSize = 12.sp, color = InkMuted))
+                            Box(
+                                modifier = Modifier
+                                    .size(42.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(PaperBackground),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = option.icon,
+                                    contentDescription = null,
+                                    tint = InkPrimary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(14.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = option.label,
+                                    style = TimboBody.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                )
+                                Text(
+                                    text = option.desc,
+                                    style = TimboCaption.copy(fontSize = 12.sp, color = InkMuted)
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(PaperSurfaceMuted)
+                                    .padding(horizontal = 7.dp, vertical = 3.dp)
+                            ) {
+                                Text(
+                                    text = option.slashHint,
+                                    style = TimboMono.copy(fontSize = 11.sp, color = InkMuted)
+                                )
+                            }
                         }
                     }
                 }

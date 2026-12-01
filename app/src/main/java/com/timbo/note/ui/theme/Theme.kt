@@ -9,48 +9,48 @@ import androidx.compose.ui.graphics.Color
 import com.timbo.note.domain.util.ThemeMode
 
 private val TimboLightColorScheme = lightColorScheme(
-    primary = Color(0xFF2E7D4F),
+    primary = Color(0xFF236B42),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFDCEEE2),
-    onPrimaryContainer = Color(0xFF143D22),
-    secondary = Color(0xFF4F6355),
+    primaryContainer = Color(0xFFDCECE1),
+    onPrimaryContainer = Color(0xFF103821),
+    secondary = Color(0xFF475C4E),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE7EDE8),
-    onSecondaryContainer = Color(0xFF1F2420),
-    tertiary = Color(0xFFC58A1A),
+    secondaryContainer = Color(0xFFE6ECE7),
+    onSecondaryContainer = Color(0xFF181C19),
+    tertiary = Color(0xFFB57614),
     onTertiary = Color.White,
-    background = Color(0xFFF7F5F0),
-    onBackground = Color(0xFF1F2420),
-    surface = Color.White,
-    onSurface = Color(0xFF1F2420),
-    surfaceVariant = Color(0xFFF0EEE7),
-    onSurfaceVariant = Color(0xFF6C746E),
-    outline = Color(0xFFB8BDB8),
-    outlineVariant = Color(0xFFE3E0D7),
-    error = Color(0xFFC0392B),
+    background = Color(0xFFF6F3EC),
+    onBackground = Color(0xFF181C19),
+    surface = Color(0xFFFFFEFA),
+    onSurface = Color(0xFF181C19),
+    surfaceVariant = Color(0xFFECE7DC),
+    onSurfaceVariant = Color(0xFF5E6660),
+    outline = Color(0xFFB0A899),
+    outlineVariant = Color(0xFFDCD5C6),
+    error = Color(0xFFB8332A),
     onError = Color.White
 )
 
 private val TimboDarkColorScheme = darkColorScheme(
-    primary = Color(0xFF7CCB97),
-    onPrimary = Color(0xFF0D2415),
-    primaryContainer = Color(0xFF243D2C),
+    primary = Color(0xFF72C992),
+    onPrimary = Color(0xFF0B2214),
+    primaryContainer = Color(0xFF1E3727),
     onPrimaryContainer = Color(0xFFD7F3DF),
-    secondary = Color(0xFFB4C7B9),
-    onSecondary = Color(0xFF1B2A20),
-    secondaryContainer = Color(0xFF2B3A2F),
-    onSecondaryContainer = Color(0xFFE8EDE8),
+    secondary = Color(0xFFAFC3B5),
+    onSecondary = Color(0xFF19261E),
+    secondaryContainer = Color(0xFF26332A),
+    onSecondaryContainer = Color(0xFFEAECE8),
     tertiary = Color(0xFFE4B45C),
     onTertiary = Color(0xFF2E2200),
-    background = Color(0xFF111512),
-    onBackground = Color(0xFFE8EDE8),
-    surface = Color(0xFF1A1F1B),
-    onSurface = Color(0xFFE8EDE8),
-    surfaceVariant = Color(0xFF232924),
-    onSurfaceVariant = Color(0xFFA2ACA4),
-    outline = Color(0xFF6F7971),
-    outlineVariant = Color(0xFF2E352F),
-    error = Color(0xFFF0A59E),
+    background = Color(0xFF101411),
+    onBackground = Color(0xFFEAECE8),
+    surface = Color(0xFF171D18),
+    onSurface = Color(0xFFEAECE8),
+    surfaceVariant = Color(0xFF202721),
+    onSurfaceVariant = Color(0xFF9DA8A0),
+    outline = Color(0xFF6B756D),
+    outlineVariant = Color(0xFF2D362F),
+    error = Color(0xFFF09D95),
     onError = Color(0xFF3A0A06)
 )
 
@@ -65,8 +65,7 @@ fun MyApplicationTheme(
         ThemeMode.DARK -> true
     }
 
-    // Assign before the content composes so the first frame already uses the
-    // right palette (a SideEffect would leave one frame in the old colours).
+    // Assign before the content composes so the first frame uses the right palette.
     TimboPalette.isDark = darkTheme
 
     MaterialTheme(

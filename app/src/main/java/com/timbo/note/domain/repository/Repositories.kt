@@ -29,6 +29,7 @@ interface ContentBlockRepository {
     
     suspend fun addChecklistItem(item: ChecklistItem)
     suspend fun updateChecklistItem(item: ChecklistItem)
+    suspend fun deleteChecklistItem(itemId: String)
     suspend fun toggleChecklistItem(itemId: String, isChecked: Boolean)
 }
 

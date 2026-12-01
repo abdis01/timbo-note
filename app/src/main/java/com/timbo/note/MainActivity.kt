@@ -15,8 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.timbo.note.domain.util.ThemeMode
 import com.timbo.note.ui.navigation.AppNavGraph
-import com.timbo.note.ui.theme.CaveatFamily
-import com.timbo.note.ui.theme.InterFamily
 import com.timbo.note.ui.theme.MyApplicationTheme
 import com.timbo.note.ui.theme.PaperBackground
 import com.timbo.note.ui.theme.PaperCanvas
@@ -48,10 +46,10 @@ class MainActivity : ComponentActivity() {
             val themeMode by timboApp.settingsRepository.themeMode
                 .collectAsState(initial = ThemeMode.SYSTEM)
             val fontChoice by timboApp.settingsRepository.defaultFont
-                .collectAsState(initial = "Inter")
+                .collectAsState(initial = "Editorial")
 
             androidx.compose.runtime.LaunchedEffect(fontChoice) {
-                TimboFont.family = if (fontChoice == "Caveat") CaveatFamily else InterFamily
+                TimboFont.applyChoice(fontChoice)
             }
 
             MyApplicationTheme(themeMode = themeMode) {

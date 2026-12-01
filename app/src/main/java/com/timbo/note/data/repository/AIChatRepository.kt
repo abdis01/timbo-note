@@ -38,6 +38,14 @@ class AIChatRepository(
         }
     }
 
+    suspend fun clearChat(userId: String, timboId: String?) {
+        chatMessageDao.clearChat(userId, timboId)
+    }
+
+    suspend fun getTimboTitle(timboId: String): String? {
+        return timboDao.getTimboById(timboId).firstOrNull()?.title?.takeIf { it.isNotBlank() }
+    }
+
     suspend fun sendMessage(message: String, timboId: String?, userId: String): ChatResult {
         // 1. Save user message
         val userMsg = ChatMessage(
@@ -70,6 +78,12 @@ class AIChatRepository(
             val preview = if (firstBlock != null) {
                 when (firstBlock.type) {
                     com.timbo.note.domain.model.BlockType.TEXT.name -> firstBlock.content.take(80)
+                    com.timbo.note.domain.model.BlockType.HEADING.name ->
+                        firstBlock.content.substringAfter("|", firstBlock.content).take(80)
+                    com.timbo.note.domain.model.BlockType.CALLOUT.name ->
+                        try { org.json.JSONObject(firstBlock.content).optString("text", firstBlock.content) } catch (_: Exception) { firstBlock.content }.take(80)
+                    com.timbo.note.domain.model.BlockType.QUOTE.name,
+                    com.timbo.note.domain.model.BlockType.CODE.name -> firstBlock.content.take(80)
                     com.timbo.note.domain.model.BlockType.CHECKLIST.name,
                     com.timbo.note.domain.model.BlockType.RADIO_BUTTON.name -> {
                         val items = checklistItemDao.getItemsForBlock(firstBlock.id).firstOrNull() ?: emptyList()
