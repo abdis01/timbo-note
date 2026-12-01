@@ -8,6 +8,6 @@ data class TimboAIResponse(
 )
 
 data class AICommandDto(
-    val type: String,  // "create_timbo", "set_alarm", "pin_timbo", "search_timbos", "update_timbo"
+    val type: String?,  // "create_timbo", "set_alarm", "pin_timbo", "search_timbos", "update_timbo"
     val data: JsonObject
 )

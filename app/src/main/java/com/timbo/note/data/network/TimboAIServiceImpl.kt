@@ -39,6 +39,11 @@ class TimboAIServiceImpl(
               ]
             }
             Do not wrap the JSON in markdown code fences. Write raw JSON only.
+            The top level must always be an object with a "reply" string and a "commands" array.
+            If you are only chatting, return an empty commands array.
+
+            Example: the user says "create a shopping list".
+            {"reply":"Created a shopping list page.","commands":[{"type":"create_timbo","data":{"title":"Shopping List","blocks":[{"type":"checklist","content":""}]}}]}
 
             IMPORTANT: When executing "create_timbo", include only what the user explicitly asked for.
             Do NOT invent items, details, paragraphs or content the user did not specify. For example,
@@ -68,7 +73,8 @@ class TimboAIServiceImpl(
             model = DEFAULT_MODEL,
             messages = messages,
             temperature = 0.7f,
-            max_tokens = 4096
+            max_tokens = 4096,
+            response_format = mapOf("type" to "json_object")
         )
 
         try {
@@ -91,6 +97,6 @@ class TimboAIServiceImpl(
     }
 
     companion object {
-        const val DEFAULT_MODEL = "llama-3.3-70b-versatile"
+        const val DEFAULT_MODEL = "openai/gpt-oss-120b"
     }
 }
