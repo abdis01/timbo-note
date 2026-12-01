@@ -4,9 +4,12 @@ A calm, local-first notebook for Android. Write notes in blocks, organise them b
 day, set reminders, and talk to Timbo AI when you want a hand.
 
 - **Local-first** — no account, no login, no cloud sync. Your notes stay on your phone.
-- **Blocks** — text, checklists, photos, voice notes, images, and reminders.
+- **Blocks** — text, headings, checklists, photos, voice notes, images,
+  callouts, quotes, code, dividers and reminders.
+- **Markdown export** — share a page as Markdown, with headings and lists kept.
 - **Timbo AI** — a friendly assistant that can also create and edit pages for you.
 - **Light and dark** — warm paper by day, deep green by night.
+- **Type choices** — editorial, clean sans or handwritten.
 - **Open source** — MIT licensed.
 
 ## Download
